@@ -802,6 +802,8 @@ void MainWindow::next()
                 // isPlaying && !SayingTimer and advance naturally.
             }
         }
+        //Save current position for autostart.
+        settings->setValue("playlist/current_play", QString::number(current_play));
 
     } else {
         std::cout << "nothing" << std::endl;
@@ -1094,6 +1096,10 @@ void MainWindow::loadRecentPlaylist()
             }
             updateAudioList();
             file.close();
+            //if (settings->value("transport/autostart").toInt()) {
+                current_play = settings->value("playlist/current_play","0").toInt();
+                on_btn_play_clicked();
+            //}
         } else {
             QMessageBox::critical(this, tr("Erro"), tr("Não foi possível carregar a playlist."));
         }
