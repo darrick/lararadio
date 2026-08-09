@@ -72,6 +72,7 @@ public slots:
     void updateClockLabel(QString text_time);
     void seek(int mseconds);
     void setVolumeSpeak(float volume);
+    void autosavePlaylist();
     void saveConfig(QString file, QString field, QString value);
     void savePlaylist();
     void loadPlaylist();

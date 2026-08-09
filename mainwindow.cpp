@@ -378,6 +378,7 @@ void MainWindow::on_btn_remove_item_clicked()
     if (current_play < 0) current_play = 0;
     if (next_play < 0) next_play = 0;
     updateAudioList();
+    autosavePlaylist();
 }
 
 void MainWindow::on_btn_add_item_clicked()
@@ -436,6 +437,7 @@ void MainWindow::on_btn_add_item_clicked()
             playlist.push_back({filename, filepath, duration, type});
         }
         updateAudioList();
+        autosavePlaylist();
     }
 }
 
@@ -569,6 +571,7 @@ void MainWindow::onFilesItemDoubleClicked(const QModelIndex &index)
 
         playlist.push_back({filename, filepath, duration, "music"});
         updateAudioList();
+        autosavePlaylist();
     }
 }
 
@@ -1048,6 +1051,21 @@ void MainWindow::showConfigDialog()
     configDialog.move(x, y);
 
     configDialog.exec();
+}
+
+void MainWindow::autosavePlaylist()
+{
+    QString filename = settings->value("files/recent").toString();
+    if (!filename.isEmpty()) {
+        QFile file(filename);
+        if (file.open(QIODevice::WriteOnly | QIODevice::Text)) {
+            QTextStream out(&file);
+            for(auto& playlist_item : playlist){
+                out << playlist_item.name << "|" << playlist_item.path << "|" << playlist_item.duration << "|" << playlist_item.type << "\n";
+            }
+            file.close();
+        }
+    }
 }
 
 void MainWindow::savePlaylist()
